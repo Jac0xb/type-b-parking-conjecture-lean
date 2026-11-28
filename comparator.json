@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TypeBParking.signedPerm_card",
+    "TypeBParking.embedSignedPerm_injective",
+    "TypeBParking.wreath_tensor_power_extends",
+    "TypeBParking.conjecture_1_1_ring",
+    "TypeBParking.conjecture_1_1_complex",
+    "TypeBParking.typeB_parking_space_extends"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
