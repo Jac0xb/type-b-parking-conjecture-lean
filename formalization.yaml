@@ -37,7 +37,7 @@ sources:
     authors: ["Anthony Adams", "Joshua Dorsam", "Lily Levitsky", "Megan Mann"]
     year: 2026
     location: "https://arxiv.org/abs/2601.18090"
-    type: "preprint"
+    type: "paper"
     relationship: "background"
     note: >-
       Submitted January 26, 2026; last revised August 24, 2026 (math.CO; 2025 MathILy-EST REU,
