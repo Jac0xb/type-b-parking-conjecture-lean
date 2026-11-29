@@ -3,22 +3,21 @@ version: v0.4
 project:
   name: Extending Type B Parking Spaces (arXiv:2601.18090, Conjecture 1.1)
   description: >-
-    Complete resolution and end-to-end Lean 4 formalization of Conjecture 1.1 of Anthony Adams, Joshua
+    Complete resolution and end-to-end Lean 4.35.0 formalization of Conjecture 1.1 of Anthony Adams, Joshua
     Dorsam, Lily Levitsky, and Megan Mann ("On Extending Type B Parking Spaces", arXiv:2601.18090, submitted
     January 26, 2026, last revised August 24, 2026): for all integers n >= 0 and m >= 1, the representation
     C[(Z/mZ)^n] of the n-th signed symmetric (hyperoctahedral) group B_n = {+-1} wr S_n extends along
-    the standard inclusion B_n -> B_{n+1} (fixing the (n+1)-st coordinate with sign +1) to an explicit
-    signed-permutation (monomial) representation of B_{n+1} on the sum-zero hyperplane X_{n+1}(m) = {a
-    in (Z/mZ)^{n+1} : sum_i a_i = 0}. The construction diagonalizes the 1-coordinate negation action of
-    B_1 = {+-1} on R[Z/mZ] first (invertible over any commutative ring R with 2 invertible, including
-    Z[1/2], Q, R, and C), while the extended B_{n+1}-representation itself is integral (monomial over
-    Z). Specializing to m = 2n + 1 extends the Armstrong-Reiner-Rhoades type B parking space to B_{n+1}.
-    The exact same sum-zero monomial construction is also formalized in full generality for arbitrary
-    wreath products G wr S_n -> G wr S_{n+1}, unifying all complex reflection groups G(r, 1, n). Elementary
-    anti-vacuity checks (`signedPerm_card`, `embedSignedPerm_injective`) are retained as ancillary checks
-    in Solution modules rather than selected results. Novelty is stated relative to Conjecture 1.1 in
-    Adams-Dorsam-Levitsky-Mann (arXiv:2601.18090) and the cited papers; broader priority across the wider
-    literature is left open.
+    the standard inclusion B_n -> B_{n+1} (fixing the (n+1)-st coordinate with sign +1) to a representation
+    of B_{n+1}, proved over any commutative ring R with 2 invertible on the sum-zero hyperplane module
+    SumZeroSpace R n m (`conjecture_1_1_ring`), specialized to C (`conjecture_1_1_complex`) and to the
+    Armstrong-Reiner-Rhoades type B parking space m = 2n + 1 (`typeB_parking_space_extends`), and generalized
+    to arbitrary wreath products G wr S_n -> G wr S_{n+1} on SumZeroSpace R n m (`wreath_tensor_power_extends`).
+    Internally in Solution modules, the extended representation is witnessed by a monomial (signed-permutation)
+    action obtained by diagonalizing the 1-coordinate involution; the compared Challenge.lean theorems
+    assert existence of the extended representation and equivariant R-linear isomorphism. Elementary anti-vacuity
+    checks (`signedPerm_card`, `embedSignedPerm_injective`) are retained as ancillary checks in Solution
+    modules rather than selected results. Novelty is stated relative to Conjecture 1.1 in Adams-Dorsam-Levitsky-Mann
+    (arXiv:2601.18090) and the cited papers; broader priority across the wider literature is left open.
   authors:
   - Jacob (@Jac0xb)
   license: Apache-2.0
@@ -80,14 +79,12 @@ status:
   scope: >-
     Complete end-to-end Lean 4.35.0 formalization of Conjecture 1.1 of arXiv:2601.18090 over C (conjecture_1_1_complex),
     the Armstrong-Reiner-Rhoades specialization m = 2n + 1 (typeB_parking_space_extends), the general
-    ring form over any commutative ring R with Invertible (2 : R) on the explicit sum-zero hyperplane
-    module SumZeroSpace R n m (conjecture_1_1_ring), the general wreath-product extension theorem from
-    G wr S_n to G wr S_{n+1} for any group G and 1D character family (wreath_tensor_power_extends), and
-    two anti-vacuity certificates proving |B_n| = 2^n * n! (signedPerm_card) and injectivity of B_n ->
-    B_{n+1} (embedSignedPerm_injective). Note: the representation rho on SumZeroSpace is integral (monomial
-    over Z), while the explicit B_n-isomorphism to R[(Z/mZ)^n] requires Invertible (2 : R) (holding over
-    Z[1/2], Q, R, and C, not over Z). Paper Section 5 (Young-subgroup induced decomposition, type B Frobenius
-    characteristic, and Fourier character formula) is not formalized in this repository.
+    ring form over any commutative ring R with Invertible (2 : R) on SumZeroSpace R n m (conjecture_1_1_ring),
+    and the general wreath-product extension theorem from G wr S_n to G wr S_{n+1} for any group G and
+    1D character family (wreath_tensor_power_extends). Ancillary anti-vacuity checks (`signedPerm_card`,
+    `embedSignedPerm_injective`) are retained in Solution modules. Paper Section 5 (Young-subgroup induced
+    decomposition, type B Frobenius characteristic, and Fourier character formula) is not formalized in
+    this repository.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -108,8 +105,11 @@ automation:
     mechanical verification report.
 fidelity:
   divergences: >-
-    None known relative to Definition 2.12 and Conjecture 1.1 of arXiv:2601.18090. Covers Conjecture 1.1;
-    wreath-product lift extensions are not formalized in this repository.
+    None known relative to Definition 2.12 and Conjecture 1.1 of arXiv:2601.18090; in addition to Conjecture
+    1.1, Challenge.lean includes the general wreath-product extension theorem `wreath_tensor_power_extends`.
+    The monomial/integral structure of the witness representation is internal to Solution modules; the
+    compared Challenge.lean theorems state existential extension on SumZeroSpace R n m (or an abstract
+    complex module V).
 review:
   status: self-assessed
   reviewers:
