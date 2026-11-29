@@ -1,11 +1,11 @@
-# Proof of Type $B$ Parking Conjecture 1.1 ($B_{n+1}$-Extension of the $m$-Parking Space)
+# Proof of Type $B$ Parking Conjecture 1.1 ($B_{n+1}$-Extension of $R[(\mathbb{Z}/m\mathbb{Z})^n]$ and Wreath-Product Lift)
 
-Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving Conjecture 1.1 of [arXiv:2601.18090](https://arxiv.org/abs/2601.18090): the $B_n$-representation on the Type $B$ $m$-parking space extends to an explicit representation of $B_{n+1}$ (via an explicit involution on $R[\mathbb{Z}/m\mathbb{Z}]$ over any commutative ring $R$ in which $2$ is invertible, specializing to $\mathbb{C}$ and $\mathbb{Q}$). Scope note: proves Conjecture 1.1 specifically; the wreath-product lift is not formalized here.
+Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving Conjecture 1.1 of Anthony Adams, Joshua Dorsam, Lily Levitsky, and Megan Mann (*On Extending Type B Parking Spaces*, [arXiv:2601.18090](https://arxiv.org/abs/2601.18090)): for all $n \ge 0$ and $m \ge 1$, the $B_n$-representation $R[(\mathbb{Z}/m\mathbb{Z})^n]$ extends along the standard inclusion $B_n \hookrightarrow B_{n+1}$ to an explicit monomial representation of $B_{n+1}$ on the sum-zero hyperplane $X_{n+1}(m) = \{a \in (\mathbb{Z}/m\mathbb{Z})^{n+1} : \sum_i a_i = 0\}$ over any commutative ring $R$ in which $2$ is invertible (specializing to $\mathbb{C}$ and to the Armstrong–Reiner–Rhoades type $B$ parking space at $m = 2n + 1$). Also formalizes the general wreath-product extension for diagonal tensor-power representations of $G \wr S_n \hookrightarrow G \wr S_{n+1}$ (`TypeBParking.wreath_tensor_power_extends`).
+
+*Priority and ancillary checks:* Novelty is stated relative to Conjecture 1.1 in Adams–Dorsam–Levitsky–Mann ([arXiv:2601.18090](https://arxiv.org/abs/2601.18090)) and the cited references; broader priority across the wider literature is left open. Elementary anti-vacuity checks (`signedPerm_card`, `embedSignedPerm_injective`) are retained as ancillary checks in `Solution` modules rather than selected theorems in `comparator.json`.
 
 ## Exported Theorems (`Challenge.lean`)
 
-- `TypeBParking.signedPerm_card`
-- `TypeBParking.embedSignedPerm_injective`
 - `TypeBParking.wreath_tensor_power_extends`
 - `TypeBParking.conjecture_1_1_ring`
 - `TypeBParking.conjecture_1_1_complex`
@@ -16,6 +16,7 @@ Unconditional Lean 4 (`v4.35.0` + Mathlib) formalization proving Conjecture 1.1 
 - **Toolchain:** Lean `v4.35.0` + Mathlib (exact pins in `lean-toolchain` and `lake-manifest.json`).
 - **Local pre-submission checks:** Built locally with `lake build` and checked locally with `lake comparator --config comparator.json --paranoid` prior to submission. Authoritative server-side build, warning, and kernel verification outputs for this commit are recorded in Palomar's mechanical verification report.
 - **Axiom Hygiene:** No `sorry`, `native_decide`, or custom axioms in `Solution` modules; `comparator.json` restricts all compared theorems strictly to the standard Lean axioms `[propext, Quot.sound, Classical.choice]`.
+
 ## Reproduce Locally
 
 ```bash
@@ -27,7 +28,9 @@ lake comparator --config comparator.json --paranoid
 
 ## References
 
-- Type B parking spaces and $B_{n+1}$-extensions, [arXiv:2601.18090](https://arxiv.org/abs/2601.18090) (2026), Definition 2.12 and Conjecture 1.1.
+- A. Adams, J. Dorsam, L. Levitsky, and M. Mann, *On Extending Type B Parking Spaces*, [arXiv:2601.18090](https://arxiv.org/abs/2601.18090) (2026), Definition 2.12 and Conjecture 1.1.
+- D. Armstrong, V. Reiner, and B. Rhoades, *Parking spaces*, Adv. Math. **269** (2015), 647–706, [arXiv:1204.1760](https://arxiv.org/abs/1204.1760).
+- A. Berget and B. Rhoades, *Extending the parking space*, J. Combin. Theory Ser. A **123** (2014), 43–56, [arXiv:1303.5505](https://arxiv.org/abs/1303.5505).
 
 ## Acknowledgments & License
 

@@ -228,16 +228,6 @@ def wreathDiagRep (G R : Type) [Group G] [CommRing R] (n m : ℕ)
   map_one' := wreathDiagRep_map_one G R n m χ
   map_mul' := wreathDiagRep_map_mul G R n m χ
 
-/-- Non-degeneracy / anti-vacuity check: `B_n = SignedPerm n` has exact order `2^n * n!`. -/
-theorem signedPerm_card (n : ℕ) :
-    Nat.card (SignedPerm n) = 2 ^ n * n.factorial := by
-  sorry
-
-/-- Non-degeneracy / anti-vacuity check: the standard inclusion `B_n ↪ B_{n+1}` is injective. -/
-theorem embedSignedPerm_injective (n : ℕ) :
-    Function.Injective (embedSignedPerm n) := by
-  sorry
-
 /-- Theorem 2 (General Wreath-Product Extension): for every group `G`, commutative ring `R`,
 integers `n ≥ 0`, `m ≥ 1`, and family of 1-dimensional characters `χ : ZMod m → (G →* Rˣ)`,
 the diagonal tensor-power representation of `G ≀ S_n` extends along `G ≀ S_n ↪ G ≀ S_{n+1}`

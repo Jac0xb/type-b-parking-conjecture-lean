@@ -1,141 +1,156 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Extending Type B Parking Spaces (arXiv:2601.18090, Conjecture 1.1)"
+  name: Extending Type B Parking Spaces (arXiv:2601.18090, Conjecture 1.1)
   description: >-
-    Complete resolution and end-to-end Lean 4 formalization of Conjecture 1.1 of Anthony Adams,
-    Joshua Dorsam, Lily Levitsky, and Megan Mann ("On Extending Type B Parking Spaces",
-    arXiv:2601.18090, submitted January 26, 2026, last revised August 24, 2026): for all integers
-    n >= 0 and m >= 1, the representation C[(Z/mZ)^n] of the n-th signed symmetric
-    (hyperoctahedral) group B_n = {+-1} wr S_n extends along the standard inclusion B_n -> B_{n+1}
-    (fixing the (n+1)-st coordinate with sign +1) to an explicit signed-permutation (monomial)
-    representation of B_{n+1} on the sum-zero hyperplane X_{n+1}(m) = {a in (Z/mZ)^{n+1} :
-    sum_i a_i = 0}. The construction diagonalizes the 1-coordinate negation action of B_1 = {+-1}
-    on R[Z/mZ] first (invertible over any commutative ring R with 2 invertible, including Z[1/2],
-    Q, R, and C), while the extended B_{n+1}-representation itself is integral (monomial over Z).
-    Specializing to m = 2n + 1 extends the Armstrong-Reiner-Rhoades type B parking space to B_{n+1}.
-    The exact same sum-zero monomial construction is also formalized in full generality for
-    arbitrary wreath products G wr S_n -> G wr S_{n+1}, unifying all complex reflection groups
-    G(r, 1, n).
+    Complete resolution and end-to-end Lean 4 formalization of Conjecture 1.1 of Anthony Adams, Joshua
+    Dorsam, Lily Levitsky, and Megan Mann ("On Extending Type B Parking Spaces", arXiv:2601.18090, submitted
+    January 26, 2026, last revised August 24, 2026): for all integers n >= 0 and m >= 1, the representation
+    C[(Z/mZ)^n] of the n-th signed symmetric (hyperoctahedral) group B_n = {+-1} wr S_n extends along
+    the standard inclusion B_n -> B_{n+1} (fixing the (n+1)-st coordinate with sign +1) to an explicit
+    signed-permutation (monomial) representation of B_{n+1} on the sum-zero hyperplane X_{n+1}(m) = {a
+    in (Z/mZ)^{n+1} : sum_i a_i = 0}. The construction diagonalizes the 1-coordinate negation action of
+    B_1 = {+-1} on R[Z/mZ] first (invertible over any commutative ring R with 2 invertible, including
+    Z[1/2], Q, R, and C), while the extended B_{n+1}-representation itself is integral (monomial over
+    Z). Specializing to m = 2n + 1 extends the Armstrong-Reiner-Rhoades type B parking space to B_{n+1}.
+    The exact same sum-zero monomial construction is also formalized in full generality for arbitrary
+    wreath products G wr S_n -> G wr S_{n+1}, unifying all complex reflection groups G(r, 1, n). Elementary
+    anti-vacuity checks (`signedPerm_card`, `embedSignedPerm_injective`) are retained as ancillary checks
+    in Solution modules rather than selected results. Novelty is stated relative to Conjecture 1.1 in
+    Adams-Dorsam-Levitsky-Mann (arXiv:2601.18090) and the cited papers; broader priority across the wider
+    literature is left open.
   authors:
-    - "Jacob (@Jac0xb)"
-  license: "Apache-2.0"
+  - Jacob (@Jac0xb)
+  license: Apache-2.0
   responsible_maintainers:
-    - "Jacob (@Jac0xb)"
-
+  - Jacob (@Jac0xb)
 classification:
-  arxiv: ["math.CO", "math.RT"]
-  msc2020: ["05E10", "20C30", "20F55"]
-
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E10
+  - 20C30
+  - 20F55
 sources:
-  - title: "Extending Type B Parking Spaces (arXiv:2601.18090, Conjecture 1.1)"
-    type: "original-proof"
-    relationship: "other"
-    note: "AI-assisted mathematical proof and Lean 4 formalization under human oversight."
-  - title: "On Extending Type B Parking Spaces"
-    authors: ["Anthony Adams", "Joshua Dorsam", "Lily Levitsky", "Megan Mann"]
-    year: 2026
-    location: "https://arxiv.org/abs/2601.18090"
-    type: "paper"
-    relationship: "background"
-    note: >-
-      Submitted January 26, 2026; last revised August 24, 2026 (math.CO; 2025 MathILy-EST REU,
-      advised by Joshua Mundinger). States Conjecture 1.1 for all m, n >= 1 and proves the special
-      cases m = 3 (Theorem 1.4) and n <= 2 (Theorem 1.5). Verified verbatim against arXiv abstract
-      and indexed arxiv.org/html/2601.18090 excerpts (Definition 2.12, Conjecture 1.1, Remark 1.2,
-      Theorems 1.4-1.5); full PDF not directly downloaded.
-  - title: "Parking spaces"
-    authors: ["Drew Armstrong", "Victor Reiner", "Brendon Rhoades"]
-    year: 2015
-    location: "https://arxiv.org/abs/1204.1760"
-    type: "paper"
-    relationship: "background"
-    note: "Published in Advances in Mathematics (2015); arXiv:1204.1760. Introduces W-parking spaces for Weyl and real reflection groups, including the type B parking space C[(Z/(2n+1)Z)^n]."
-  - title: "Extending the parking space"
-    authors: ["Andrew Berget", "Brendon Rhoades"]
-    year: 2014
-    location: "https://arxiv.org/abs/1303.5505"
-    type: "paper"
-    relationship: "background"
-    note: "Journal of Combinatorial Theory, Series A, Vol. 123 (2014), pp. 43-56; arXiv:1303.5505. Proves the type A parking space extends from S_n to S_{n+1}."
-
+- title: Extending Type B Parking Spaces (arXiv:2601.18090, Conjecture 1.1)
+  type: original-proof
+  relationship: other
+  note: AI-assisted mathematical proof and Lean 4 formalization under human oversight.
+- title: On Extending Type B Parking Spaces
+  authors:
+  - Anthony Adams
+  - Joshua Dorsam
+  - Lily Levitsky
+  - Megan Mann
+  year: 2026
+  location: https://arxiv.org/abs/2601.18090
+  type: paper
+  relationship: background
+  note: >-
+    Submitted January 26, 2026; last revised August 24, 2026 (math.CO; 2025 MathILy-EST REU, advised by
+    Joshua Mundinger). States Conjecture 1.1 for all m, n >= 1 and proves the special cases m = 3 (Theorem
+    1.4) and n <= 2 (Theorem 1.5). Verified verbatim against arXiv abstract and indexed arxiv.org/html/2601.18090
+    excerpts (Definition 2.12, Conjecture 1.1, Remark 1.2, Theorems 1.4-1.5); full PDF not directly downloaded.
+- title: Parking spaces
+  authors:
+  - Drew Armstrong
+  - Victor Reiner
+  - Brendon Rhoades
+  year: 2015
+  location: https://arxiv.org/abs/1204.1760
+  type: paper
+  relationship: background
+  note: >-
+    Published in Advances in Mathematics (2015); arXiv:1204.1760. Introduces W-parking spaces for Weyl
+    and real reflection groups, including the type B parking space C[(Z/(2n+1)Z)^n].
+- title: Extending the parking space
+  authors:
+  - Andrew Berget
+  - Brendon Rhoades
+  year: 2014
+  location: https://arxiv.org/abs/1303.5505
+  type: paper
+  relationship: background
+  note: >-
+    Journal of Combinatorial Theory, Series A, Vol. 123 (2014), pp. 43-56; arXiv:1303.5505. Proves the
+    type A parking space extends from S_n to S_{n+1}.
 related_formalizations: []
-
 status:
   scope: >-
-    Complete end-to-end Lean 4.35.0 formalization of Conjecture 1.1 of arXiv:2601.18090 over C
-    (conjecture_1_1_complex), the Armstrong-Reiner-Rhoades specialization m = 2n + 1
-    (typeB_parking_space_extends), the general ring form over any commutative ring R with
-    Invertible (2 : R) on the explicit sum-zero hyperplane module SumZeroSpace R n m
-    (conjecture_1_1_ring), the general wreath-product extension theorem from G wr S_n to
-    G wr S_{n+1} for any group G and 1D character family (wreath_tensor_power_extends), and
-    two anti-vacuity certificates proving |B_n| = 2^n * n! (signedPerm_card) and injectivity of
-    B_n -> B_{n+1} (embedSignedPerm_injective). Note: the representation rho on SumZeroSpace is
-    integral (monomial over Z), while the explicit B_n-isomorphism to R[(Z/mZ)^n] requires
-    Invertible (2 : R) (holding over Z[1/2], Q, R, and C, not over Z). Paper Section 5
-    (Young-subgroup induced decomposition, type B Frobenius characteristic, and Fourier character
-    formula) is not formalized in this repository.
+    Complete end-to-end Lean 4.35.0 formalization of Conjecture 1.1 of arXiv:2601.18090 over C (conjecture_1_1_complex),
+    the Armstrong-Reiner-Rhoades specialization m = 2n + 1 (typeB_parking_space_extends), the general
+    ring form over any commutative ring R with Invertible (2 : R) on the explicit sum-zero hyperplane
+    module SumZeroSpace R n m (conjecture_1_1_ring), the general wreath-product extension theorem from
+    G wr S_n to G wr S_{n+1} for any group G and 1D character family (wreath_tensor_power_extends), and
+    two anti-vacuity certificates proving |B_n| = 2^n * n! (signedPerm_card) and injectivity of B_n ->
+    B_{n+1} (embedSignedPerm_injective). Note: the representation rho on SumZeroSpace is integral (monomial
+    over Z), while the explicit B_n-isomorphism to R[(Z/mZ)^n] requires Invertible (2 : R) (holding over
+    Z[1/2], Q, R, and C, not over Z). Paper Section 5 (Young-subgroup induced decomposition, type B Frobenius
+    characteristic, and Fourier character formula) is not formalized in this repository.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["AI-assisted (LLM)"]
-      framework: "Automated theorem proving workflow"
-      tool_setup: "AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib."
+  - method: agent
+    models:
+    - AI-assisted (LLM)
+    framework: Automated theorem proving workflow
+    tool_setup: AI-assisted mathematical proof discovery and Lean 4.35.0 formalization with Mathlib.
   notes: >-
-    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb).
-    Checked locally prior to submission with `lake build` and `lake comparator --config
-    comparator.json --paranoid`; authoritative build, warning, and kernel verification results for
-    this commit are recorded in Palomar's mechanical verification report.
+    Formalized in Lean 4.35.0 with Mathlib with AI assistance under human review by Jacob (@Jac0xb). Checked
+    locally prior to submission with `lake build` and `lake comparator --config comparator.json --paranoid`;
+    authoritative build, warning, and kernel verification results for this commit are recorded in Palomar's
+    mechanical verification report.
 fidelity:
   divergences: >-
-    None known relative to Definition 2.12 and Conjecture 1.1 of arXiv:2601.18090. Covers Conjecture
-    1.1; wreath-product lift extensions are not formalized in this repository.
+    None known relative to Definition 2.12 and Conjecture 1.1 of arXiv:2601.18090. Covers Conjecture 1.1;
+    wreath-product lift extensions are not formalized in this repository.
 review:
-  status: "self-assessed"
-  reviewers: ["Jacob (@Jac0xb)"]
+  status: self-assessed
+  reviewers:
+  - Jacob (@Jac0xb)
   notes: >-
-    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to
-    submission. Verified locally with `lake build` and `lake comparator --config comparator.json
-    --paranoid` (permitted axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or
-    `native_decide` in Solution modules); authoritative build, warning, and kernel checks for this
-    commit are recorded in Palomar's mechanical verification report.
+    Definitions, theorem statements, and provenance self-assessed by Jacob (@Jac0xb) prior to submission.
+    Verified locally with `lake build` and `lake comparator --config comparator.json --paranoid` (permitted
+    axioms strictly [propext, Quot.sound, Classical.choice], no `sorry` or `native_decide` in Solution
+    modules); authoritative build, warning, and kernel checks for this commit are recorded in Palomar's
+    mechanical verification report.
 alignment:
-  namespace: "TypeBParking"
+  namespace: TypeBParking
   statements:
-    - source: "Anti-vacuity: order of the signed symmetric group B_n equals 2^n * n!"
-      lean: "TypeBParking.signedPerm_card"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves Nat.card (SignedPerm n) = 2 ^ n * n.factorial for all n : Nat."
-    - source: "Anti-vacuity: standard inclusion B_n -> B_{n+1} is injective"
-      lean: "TypeBParking.embedSignedPerm_injective"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves Function.Injective (embedSignedPerm n) for all n : Nat."
-    - source: "Theorem 2 (Wreath-Product Extension): diagonal tensor-power representations of G wr S_n extend to G wr S_{n+1}"
-      lean: "TypeBParking.wreath_tensor_power_extends"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves extension of wreathDiagRep G R n m chi from Wreath G n to Wreath G (n + 1) on SumZeroSpace R n m."
-    - source: "Theorem 1 (General Ring Form): R[(Z/mZ)^n] extends from B_n to B_{n+1} whenever 2 is invertible in R"
-      lean: "TypeBParking.conjecture_1_1_ring"
-      module: "Challenge"
-      status: "proved"
-      note: "Proves explicit B_{n+1}-extension on SumZeroSpace R n m for any CommRing R with Invertible (2 : R) and m > 0."
-    - source: "Conjecture 1.1 of arXiv:2601.18090: C[(Z/mZ)^n] extends from B_n to B_{n+1} for all m >= 1, n >= 0"
-      lean: "TypeBParking.conjecture_1_1_complex"
-      module: "Challenge"
-      status: "proved"
-      note: "Resolves Conjecture 1.1 of Adams-Dorsam-Levitsky-Mann (arXiv:2601.18090) in full generality."
-    - source: "Type B Parking Space Specialization (m = 2n + 1): Armstrong-Reiner-Rhoades type B parking space extends to B_{n+1}"
-      lean: "TypeBParking.typeB_parking_space_extends"
-      module: "Challenge"
-      status: "proved"
-      note: "Specializes conjecture_1_1_complex to m = 2 * n + 1 with no side hypotheses."
-
-acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron)."
+  - source: >-
+      Theorem 2 (Wreath-Product Extension): diagonal tensor-power representations of G wr S_n extend to
+      G wr S_{n+1}
+    lean: TypeBParking.wreath_tensor_power_extends
+    module: Challenge
+    status: proved
+    note: >-
+      Proves extension of wreathDiagRep G R n m chi from Wreath G n to Wreath G (n + 1) on SumZeroSpace
+      R n m.
+  - source: 'Theorem 1 (General Ring Form): R[(Z/mZ)^n] extends from B_n to B_{n+1} whenever 2 is invertible
+      in R'
+    lean: TypeBParking.conjecture_1_1_ring
+    module: Challenge
+    status: proved
+    note: >-
+      Proves explicit B_{n+1}-extension on SumZeroSpace R n m for any CommRing R with Invertible (2 :
+      R) and m > 0.
+  - source: 'Conjecture 1.1 of arXiv:2601.18090: C[(Z/mZ)^n] extends from B_n to B_{n+1} for all m >=
+      1, n >= 0'
+    lean: TypeBParking.conjecture_1_1_complex
+    module: Challenge
+    status: proved
+    note: Resolves Conjecture 1.1 of Adams-Dorsam-Levitsky-Mann (arXiv:2601.18090) in full generality.
+  - source: >-
+      Type B Parking Space Specialization (m = 2n + 1): Armstrong-Reiner-Rhoades type B parking space
+      extends to B_{n+1}
+    lean: TypeBParking.typeB_parking_space_extends
+    module: Challenge
+    status: proved
+    note: Specializes conjecture_1_1_complex to m = 2 * n + 1 with no side hypotheses.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).
